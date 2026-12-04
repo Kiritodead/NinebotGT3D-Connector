@@ -14,7 +14,6 @@ The Windows desktop app cannot run on iPhone, so `NinebotGT3D` here is a separat
 ## Important signing and hardware limits
 
 - This workflow produces an **unsigned** IPA. It is intended for AltStore Classic, which uses AltServer to sign/install the IPA. AltStore PAL will reject this source/app because PAL requires Apple notarization and an ADP marketplace package. Do not put Apple ID passwords or signing certificates in this repository.
-- GitHub Actions can compile the app, but only a real iPhone and GT3D can verify Bluetooth discovery, permissions, connection, and GATT behavior. iOS may also show an identifier that differs from Windows.
 - GitHub Actions builds the project with Xcode, but only a real iPhone and GT3D can verify Bluetooth discovery, permissions, connection, and GATT behavior. iOS may also show an identifier that differs from Windows.
 
 ## Local Mac build (optional)

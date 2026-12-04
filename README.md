@@ -59,7 +59,7 @@ You do not need a Mac locally, but you will need a public GitHub repository to p
 
 ## Download website
 
-The responsive download landing page is in [site/index.html](site/index.html). It has an **Add source in AltStore** link and a Windows `.exe` release link. GitHub Pages deployment and Windows release workflows are provided; setup instructions are in [site/README.md](site/README.md). A public GitHub repository and successful release builds are required before the links become downloadable.
+The responsive download landing page is in [site/index.html](site/index.html). It has an AltStore Classic source link, a Windows `.exe` release link, and a [Bluefy Web Bluetooth client](site/bluefy/index.html). The native IPA is not compatible with AltStore PAL because it is not notarized. GitHub Pages deployment and release workflows are provided; setup instructions are in [site/README.md](site/README.md).
 
 ## Before the first connection
 
