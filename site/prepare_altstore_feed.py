@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import plistlib
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 
@@ -43,14 +46,25 @@ def main() -> None:
     if ipa is None:
         source["apps"][0]["versions"] = []
     else:
-        source["apps"][0]["versions"] = [
+        with urllib.request.urlopen(ipa["browser_download_url"], timeout=30) as response:
+            archive_data = response.read()
+        with zipfile.ZipFile(io.BytesIO(archive_data)) as archive:
+            info_path = next(
+                name for name in archive.namelist()
+                if name.startswith("Payload/") and name.endswith(".app/Info.plist")
+            )
+            app_info = plistlib.loads(archive.read(info_path))
+        app = source["apps"][0]
+        if app_info["CFBundleIdentifier"] != app["bundleIdentifier"]:
+            raise ValueError("IPA bundle identifier does not match the AltStore source")
+        app["versions"] = [
             {
-                "version": release["tag_name"].removeprefix("v"),
-                "buildVersion": "1",
+                "version": app_info["CFBundleShortVersionString"],
+                "buildVersion": app_info["CFBundleVersion"],
                 "date": release["published_at"],
                 "downloadURL": ipa["browser_download_url"],
                 "size": ipa["size"],
-                "minOSVersion": "16.0",
+                "minOSVersion": app_info.get("MinimumOSVersion", "16.0"),
                 "localizedDescription": "Read-only BLE connector release.",
             }
         ]

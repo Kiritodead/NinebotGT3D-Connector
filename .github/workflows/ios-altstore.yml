@@ -41,7 +41,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/Payload"
           cp -R "$APP" "$RUNNER_TEMP/Payload/"
           cd "$RUNNER_TEMP"
-          /usr/bin/zip -qr "$GITHUB_WORKSPACE/NinebotGT3D.ipa" Payload
+          # Keep Mach-O executables uncompressed in the IPA archive so iOS
+          # installers and AltStore can process the app bundle consistently.
+          /usr/bin/zip -qry0 "$GITHUB_WORKSPACE/NinebotGT3D.ipa" Payload
 
       - name: Upload IPA as workflow artifact
         uses: actions/upload-artifact@v4
