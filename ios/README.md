@@ -2,19 +2,20 @@
 
 The Windows desktop app cannot run on iPhone, so `NinebotGT3D` here is a separate native iOS app using Apple's CoreBluetooth. This read-only version scans nearby BLE devices, connects to a selected device, discovers services and characteristics, reads readable characteristics, masks serial numbers, and retries dropped connections. It intentionally never writes or subscribes to notifications. It requires iOS 16 or newer.
 
+**Distribution note:** the built IPA is for AltStore Classic. AltStore PAL requires an Apple-notarized app/ADP and marketplace listing; this project is not notarized and must not be listed as PAL-compatible. The published website now states this and links the Bluefy web client as an alternative.
+
 ## Build using GitHub's hosted Mac
 
 1. Put this project in a **public GitHub repository** (a private repository can build, but public AltStore source links cannot download from it without authentication).
-2. In `altstore/source.json`, replace every `OWNER/REPOSITORY` with the GitHub account or organization and repository name.
-3. Push the files to GitHub. Open **Actions → iOS AltStore build → Run workflow**. GitHub builds it on a hosted macOS runner; no Mac is needed on your end.
-4. The `.ipa` is available under that workflow run's **Artifacts** for 30 days. To create a stable download URL, create and publish the `v1.0.0` GitHub Release. The workflow attaches `NinebotGT3D.ipa` to that release.
-5. After the iOS and Windows release workflows finish, run **Actions → Deploy download website** again. The generated feed then includes the latest IPA URL and size. Use the AltStore button on the deployed website to add the feed, then install the app through your AltStore setup.
+2. Push changes to GitHub. Open **Actions → iOS AltStore build → Run workflow**. GitHub builds it on a hosted macOS runner; no Mac is needed on your end.
+3. The current public release is [v1.0.1](https://github.com/Kiritodead/NinebotGT3D-Connector/releases/tag/v1.0.1), with the fixed IPA attached. Future releases use the same release workflow.
+4. The deployed [download site](https://kiritodead.github.io/NinebotGT3D-Connector/) links to AltStore Classic and to the Bluefy web client. The Pages workflow refreshes the AltStore feed after a release build.
 
 ## Important signing and hardware limits
 
-- This workflow produces an **unsigned** IPA because there is no Apple developer signing identity or device provisioning profile in this project. The IPA is packaged for AltStore to process. Whether your AltStore edition accepts/resigns this build from a source feed depends on its signing setup; if it rejects it, signing or importing the IPA through the AltStore/AltServer flow is still required. Do not put Apple ID passwords or signing certificates in this repository.
+- This workflow produces an **unsigned** IPA. It is intended for AltStore Classic, which uses AltServer to sign/install the IPA. AltStore PAL will reject this source/app because PAL requires Apple notarization and an ADP marketplace package. Do not put Apple ID passwords or signing certificates in this repository.
 - GitHub Actions can compile the app, but only a real iPhone and GT3D can verify Bluetooth discovery, permissions, connection, and GATT behavior. iOS may also show an identifier that differs from Windows.
-- The project has not yet been built by Xcode. GitHub Actions will report compile/package errors in the run log. iOS deployment/signing and real-hardware testing are not claimed until that succeeds.
+- GitHub Actions builds the project with Xcode, but only a real iPhone and GT3D can verify Bluetooth discovery, permissions, connection, and GATT behavior. iOS may also show an identifier that differs from Windows.
 
 ## Local Mac build (optional)
 

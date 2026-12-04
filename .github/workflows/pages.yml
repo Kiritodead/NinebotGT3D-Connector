@@ -39,6 +39,7 @@ jobs:
         run: |
           mkdir -p _site/altstore
           cp site/index.html _site/index.html
+          cp -R site/bluefy _site/bluefy
           printf 'window.NINEBOT_SITE = { repo: "%s", baseUrl: "%s" };\n' "$REPOSITORY" "$BASE_URL" > _site/config.js
           python site/generate_icon.py _site/icon.png
           python site/prepare_altstore_feed.py \

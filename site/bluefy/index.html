@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Connect to a nearby scooter over Bluetooth LE using Bluefy and read exposed GATT data.">
+  <title>Bluefy Web Connector · Ninebot GT3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a class="brand" href="../" aria-label="Ninebot GT3D Connector home"><span class="mark">↗</span> NINEBOT GT3D</a>
+      <span class="readonly"><i></i> READ ONLY</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">BLUEFY · WEB BLUETOOTH</p>
+      <h1>Connect to your<br><span>scooter from the web.</span></h1>
+      <p class="lead">Scan nearby BLE devices, connect to the one you select, and read characteristics the browser is allowed to access. Nothing is written to the scooter.</p>
+    </section>
+
+    <section class="panel connection" aria-labelledby="connection-title">
+      <div class="panel-heading">
+        <div><p class="eyebrow">DEVICE SESSION</p><h2 id="connection-title">Bluetooth connection</h2></div>
+        <span id="connection-dot" class="status-dot"></span>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Checking Web Bluetooth support…</p>
+      <div class="actions">
+        <button id="connect" class="button primary" type="button">⌁ &nbsp; Scan and connect</button>
+        <button id="disconnect" class="button secondary" type="button" disabled>Disconnect</button>
+        <button id="refresh" class="button secondary" type="button" disabled>Read again</button>
+      </div>
+      <details class="advanced">
+        <summary>Advanced · optional service UUIDs</summary>
+        <p>Bluetooth browsers require service UUIDs to be authorized before connecting. Device Information and Battery are included automatically. Add a known scooter service UUID here to request access to it.</p>
+        <label for="extra-services">One UUID per line</label>
+        <textarea id="extra-services" rows="3" spellcheck="false" placeholder="Example: 12345678-1234-5678-1234-56789abcdef0"></textarea>
+      </details>
+    </section>
+
+    <section class="panel device-panel" id="device-panel" hidden>
+      <p class="eyebrow">CONNECTED DEVICE</p>
+      <h2 id="device-name">—</h2>
+      <p id="device-id" class="device-id"></p>
+      <p id="permission-note" class="permission-note" hidden></p>
+    </section>
+
+    <section class="panel data-panel" aria-labelledby="data-title">
+      <div class="panel-heading"><div><p class="eyebrow">GATT DATA</p><h2 id="data-title">Readable characteristics</h2></div><span id="count" class="count">0</span></div>
+      <div id="empty" class="empty">Connect to a device to discover services and read available characteristics.</div>
+      <div id="results" class="results"></div>
+    </section>
+
+    <aside class="notice"><strong>Browser limitation:</strong> Bluefy/Web Bluetooth can only access services explicitly authorized in the connection request. Standard Device Information and Battery services are requested automatically. To inspect proprietary scooter data, you need its exact service UUID and must enter it above before connecting. This page does not guess UUIDs.</aside>
+    <footer><a href="../">← Back to downloads</a><span>Works only in a browser with Web Bluetooth support, such as Bluefy.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
