@@ -3,36 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101611">
+  <meta name="theme-color" content="#090d18">
   <meta name="description" content="A community-built, read-only Bluetooth LE connector for Segway-Ninebot scooters.">
   <title>Ninebot GT3D Connector</title>
   <style>
-    :root { color-scheme:dark; --bg:#0b100d; --panel:#141c17; --panel2:#19231c; --line:#304035; --text:#f1f3eb; --muted:#9ba79c; --green:#b7f36b; --green2:#76d884; --amber:#f4bd6b; }
+    :root { color-scheme:dark; --bg:#090d18; --panel:#12192a; --panel2:#1a2340; --line:#2c3b59; --text:#f1f5ff; --muted:#98a8c4; --green:#65dfff; --green2:#8982ff; --amber:#ff9bd5; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { position:relative;isolation:isolate;margin:0;color:var(--text);background:radial-gradient(ellipse at 72% 8%,#263d2c 0,transparent 29%),radial-gradient(ellipse at 5% 34%,#18281c 0,transparent 35%),var(--bg);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
-    body::before { position:fixed;z-index:-1;inset:0;background-image:linear-gradient(#c0e8b006 1px,transparent 1px),linear-gradient(90deg,#c0e8b006 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 80%);content:"";pointer-events:none; }
+    body { position:relative;isolation:isolate;margin:0;color:var(--text);background:radial-gradient(ellipse at 72% 8%,#1c3155 0,transparent 29%),radial-gradient(ellipse at 5% 34%,#1a1b3d 0,transparent 35%),var(--bg);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body::before { position:fixed;z-index:-1;inset:0;background-image:linear-gradient(#c6d6ff07 1px,transparent 1px),linear-gradient(90deg,#c6d6ff07 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 80%);content:"";pointer-events:none; }
     a { color:inherit; }
     .wrap { width:min(1120px,calc(100% - 44px));margin:auto; }
     header { display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff12; }
     .brand { display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:.13em; }
-    .mark { width:36px;height:36px;display:grid;place-items:center;border:1px solid #b7f36b55;border-radius:12px;color:var(--green);background:#b7f36b0b;font-size:21px;box-shadow:inset 0 0 20px #b7f36b0a; }
+    .mark { width:36px;height:36px;display:grid;place-items:center;border:1px solid #65dfff66;border-radius:12px;color:var(--green);background:#65dfff0b;font-size:21px;box-shadow:inset 0 0 20px #65dfff12; }
     .tag { display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #ffffff18;border-radius:999px;color:#c0c9bd;font-size:10px;font-weight:800;letter-spacing:.12em; }
-    .tag::before { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #b7f36b;content:""; }
+    .tag::before { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #65dfff;content:""; }
     main { padding:55px 0 48px; }
     .hero { display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:30px;min-height:390px;padding:20px 0 42px; }
     .eyebrow { color:var(--green);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase; }
     h1 { max-width:610px;margin:14px 0 18px;font-size:clamp(47px,7vw,79px);line-height:.98;letter-spacing:-.065em; }
     h1 span { color:var(--green); }
     .intro { max-width:510px;color:#b1bdb1;font-size:16px; }
-    .safety { display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:8px 12px;border:1px solid #93c85855;border-radius:999px;color:#d2edbf;font-size:11px;font-weight:750;background:#b7f36b0b; }
-    .dot { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #b7f36b; }
-    .hero-art { position:relative;display:grid;place-items:center;min-height:325px;overflow:hidden;border:1px solid #ffffff13;border-radius:28px;background:radial-gradient(ellipse at 53% 69%,#a7dc4917,transparent 48%),linear-gradient(145deg,#1a251d,#101612 70%);box-shadow:0 30px 90px #0005,inset 0 1px #ffffff08; }
+    .safety { display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:8px 12px;border:1px solid #65dfff55;border-radius:999px;color:#c4edff;font-size:11px;font-weight:750;background:#65dfff0b; }
+    .dot { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #65dfff; }
+    .hero-art { position:relative;display:grid;place-items:center;min-height:325px;overflow:hidden;border:1px solid #ffffff13;border-radius:28px;background:radial-gradient(ellipse at 53% 69%,#4bbcff18,transparent 48%),linear-gradient(145deg,#17233a,#0d1220 70%);box-shadow:0 30px 90px #0005,inset 0 1px #ffffff08; }
     .hero-art::before { position:absolute;inset:18px;border:1px solid #ffffff0a;border-radius:20px;content:""; }
-    .hero-art::after { position:absolute;right:9%;bottom:21%;left:9%;height:1px;background:linear-gradient(90deg,transparent,#b7f36b66,transparent);box-shadow:0 0 24px #b7f36b44;content:""; }
+    .hero-art::after { position:absolute;right:9%;bottom:21%;left:9%;height:1px;background:linear-gradient(90deg,transparent,#65dfff88,transparent);box-shadow:0 0 24px #65dfff55;content:""; }
     .scooter-svg { position:relative;z-index:1;width:90%;max-width:520px;filter:drop-shadow(0 13px 15px #0009); }
     .art-label { position:absolute;z-index:2;top:30px;left:31px;color:#91a090;font-size:9px;font-weight:800;letter-spacing:.18em; }
-    .art-chip { position:absolute;right:29px;bottom:28px;z-index:2;padding:8px 11px;border:1px solid #b7f36b33;border-radius:9px;background:#0b100dcc;color:var(--green);font:10px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .art-chip { position:absolute;right:29px;bottom:28px;z-index:2;padding:8px 11px;border:1px solid #65dfff44;border-radius:9px;background:#090d18dd;color:var(--green);font:10px ui-monospace,SFMono-Regular,Consolas,monospace; }
     .process { display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff04; }
     .process span { padding:12px 16px;color:#9da99c;font-size:9px;font-weight:850;letter-spacing:.16em; }
     .process span+span { border-left:1px solid #ffffff12; }
@@ -42,14 +42,14 @@
     .section-heading p { margin:0;color:#8e9b90;font-size:11px; }
     .downloads { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
     .card { position:relative;overflow:hidden;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#19231c,#111713 78%);box-shadow:0 18px 55px #0003; }
-    .card::after { position:absolute;top:-94px;right:-65px;width:205px;height:205px;border:1px solid #b7f36b0d;border-radius:50%;background:#b7f36b08;content:"";pointer-events:none; }
+    .card::after { position:absolute;top:-94px;right:-65px;width:205px;height:205px;border:1px solid #65dfff11;border-radius:50%;background:#65dfff09;content:"";pointer-events:none; }
     .platform { position:relative;z-index:1;color:#9da99c;font-size:9px;font-weight:850;letter-spacing:.17em;text-transform:uppercase; }
     h2 { margin:8px 0;font-size:24px;letter-spacing:-.035em; }
     .card p { position:relative;z-index:1;min-height:48px;margin:0 0 17px;color:#aab6ab;font-size:13px; }
     .card strong { color:#e7edde; }
     .button { position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:850;transition:transform .16s,filter .16s,border-color .16s; }
     .button:hover { transform:translateY(-2px);filter:brightness(1.08); }
-    .primary { color:#16210f;background:linear-gradient(135deg,#c5f47c,#82dc7e);box-shadow:0 8px 24px #8acb5230; }
+    .primary { color:#071520;background:linear-gradient(135deg,#85edff,#8a91ff);box-shadow:0 8px 24px #4baaff33; }
     .secondary { border:1px solid #53634f;background:#202a22;color:#e7ecdf; }
     .fine { min-height:0!important;margin:13px 0 0!important;color:#879387!important;font-size:10px!important; }
     .fine a { color:#c6dfa7;text-underline-offset:2px; }
@@ -57,10 +57,10 @@
     .detail { padding:17px;border:1px solid #ffffff10;border-radius:14px;background:linear-gradient(145deg,#141c17cc,#101612cc); }
     .detail strong { display:block;margin-bottom:5px;font-size:11px; }
     .detail span { color:#929e93;font-size:10px; }
-    .bluefy-card { display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:16px;border-color:#516347;background:radial-gradient(ellipse at 85% 50%,#b7f36b13,transparent 44%),linear-gradient(120deg,#1b261e,#121813); }
+    .bluefy-card { display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:16px;border-color:#46517c;background:radial-gradient(ellipse at 85% 50%,#7d74ff1a,transparent 44%),linear-gradient(120deg,#19213a,#111724); }
     .bluefy-card p { min-height:0;margin-bottom:0; }
-    .bluefy-mark { flex:0 0 auto;display:grid;place-items:center;width:53px;height:53px;border:1px solid #b7f36b44;border-radius:17px;background:#b7f36b0b;color:var(--green);font-size:23px; }
-    .notice { margin-top:22px;padding:14px 17px;border-left:2px solid var(--amber);border-radius:4px 11px 11px 4px;background:#f4bd6b0a;color:#c7b99f;font-size:11px; }
+    .bluefy-mark { flex:0 0 auto;display:grid;place-items:center;width:53px;height:53px;border:1px solid #65dfff55;border-radius:17px;background:#65dfff0d;color:var(--green);font-size:23px; }
+    .notice { margin-top:22px;padding:14px 17px;border-left:2px solid var(--amber);border-radius:4px 11px 11px 4px;background:#ff9bd50d;color:#d4bad0;font-size:11px; }
     footer { display:flex;justify-content:space-between;gap:15px;padding:21px 0 30px;border-top:1px solid #ffffff12;color:#828e83;font-size:10px; }
     footer a { color:#b5c3b4;text-decoration:none; }
     @media(max-width:760px) { .hero{grid-template-columns:1fr;gap:18px;padding-top:27px}.hero-art{min-height:255px}.scooter-svg{max-width:420px}.downloads{grid-template-columns:1fr}.section-heading{align-items:start;gap:10px;flex-direction:column}.card p{min-height:0}.bluefy-card{align-items:flex-start}.tag{font-size:8px} }
@@ -85,8 +85,8 @@
           <span class="art-label">GT3D / ELECTRIC MOBILITY</span>
           <svg class="scooter-svg" viewBox="0 0 560 330" fill="none" role="img" aria-hidden="true">
             <defs>
-              <linearGradient id="frame" x1="110" y1="70" x2="455" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#d9f6a0"/><stop offset="1" stop-color="#79ca73"/></linearGradient>
-              <linearGradient id="deck" x1="183" y1="216" x2="405" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#3f5544"/><stop offset="1" stop-color="#202c23"/></linearGradient>
+              <linearGradient id="frame" x1="110" y1="70" x2="455" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#c8f2ff"/><stop offset="1" stop-color="#8189ff"/></linearGradient>
+              <linearGradient id="deck" x1="183" y1="216" x2="405" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#354465"/><stop offset="1" stop-color="#1a2236"/></linearGradient>
               <filter id="glow" x="65" y="46" width="445" height="267" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
             </defs>
             <ellipse cx="285" cy="282" rx="199" ry="15" fill="#000" fill-opacity=".32"/>
@@ -97,10 +97,10 @@
               <path d="m386 87 73 0"/>
               <path d="m195 222-31 31" stroke-width="7"/>
             </g>
-            <path d="M198 216h182l27 13H190l8-13Z" fill="url(#deck)" stroke="#b7f36b" stroke-width="2"/>
-            <path d="m404 105 13 0m-16 13 10 0" stroke="#b7f36b" stroke-width="3" stroke-linecap="round"/>
-            <path d="M151 191c-8-15-6-28 4-38m-18 37c-13-22-11-43 5-59" stroke="#f4bd6b" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-            <path d="m226 222 12 0m13 0 12 0m13 0 12 0" stroke="#b7f36b" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+            <path d="M198 216h182l27 13H190l8-13Z" fill="url(#deck)" stroke="#65dfff" stroke-width="2"/>
+            <path d="m404 105 13 0m-16 13 10 0" stroke="#65dfff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M151 191c-8-15-6-28 4-38m-18 37c-13-22-11-43 5-59" stroke="#ff9bd5" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="m226 222 12 0m13 0 12 0m13 0 12 0" stroke="#65dfff" stroke-width="2" stroke-linecap="round" opacity=".75"/>
           </svg>
           <span class="art-chip">BLE · LINK READY</span>
         </div>
