@@ -1,0 +1,39 @@
+{
+  "name": "Ninebot GT3D",
+  "subtitle": "Read-only BLE scooter diagnostics",
+  "description": "A community read-only Bluetooth LE connector. This app is not affiliated with Segway-Ninebot.",
+  "iconURL": "__SITE_BASE_URL__/icon.png",
+  "website": "https://github.com/OWNER/REPOSITORY",
+  "tintColor": "#39B978",
+  "featuredApps": [],
+  "apps": [
+    {
+      "name": "Ninebot GT3D",
+      "bundleIdentifier": "com.ninebotgt3d.connector",
+      "developerName": "Community",
+      "subtitle": "Read-only BLE scooter diagnostics",
+      "localizedDescription": "Scan for nearby BLE devices, connect to the selected scooter, and inspect readable GATT characteristics. This app does not write to the scooter or send control commands. Requires iOS 16 or later. Installation and signing are handled by your AltStore setup.",
+      "iconURL": "__SITE_BASE_URL__/icon.png",
+      "tintColor": "#39B978",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-04T00:00:00Z",
+          "downloadURL": "https://github.com/OWNER/REPOSITORY/releases/latest/download/NinebotGT3D.ipa",
+          "size": 0,
+          "minOSVersion": "16.0",
+          "localizedDescription": "Initial read-only BLE build."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Scan for and connect to your scooter over Bluetooth."
+        }
+      }
+    }
+  ]
+}

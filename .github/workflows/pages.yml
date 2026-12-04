@@ -1,0 +1,57 @@
+name: Deploy download website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "altstore/source.json"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site and AltStore feed
+        env:
+          REPOSITORY: ${{ github.repository }}
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          mkdir -p _site/altstore
+          cp site/index.html _site/index.html
+          printf 'window.NINEBOT_SITE = { repo: "%s", baseUrl: "%s" };\n' "$REPOSITORY" "$BASE_URL" > _site/config.js
+          python site/generate_icon.py _site/icon.png
+          python site/prepare_altstore_feed.py \
+            --repository "$REPOSITORY" \
+            --base-url "$BASE_URL" \
+            --template altstore/source.json \
+            --output _site/altstore/source.json
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
