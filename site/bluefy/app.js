@@ -286,7 +286,7 @@
       elements.disconnect.disabled = true;
       elements.refresh.disabled = true;
       const message = error.name === "NotFoundError"
-        ? "No device was selected. Tap Scan and connect to try again."
+        ? "No device was selected. Tap Scan real devices to try again."
         : (error.message || "Bluetooth connection failed.");
       setStatus(message, error.name === "NotFoundError" ? "" : "error");
     } finally {
