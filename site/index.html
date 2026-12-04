@@ -60,10 +60,10 @@
         <article class="card">
           <div class="platform">iPhone · AltStore</div>
           <h2>Get the iOS app</h2>
-          <p>Add the community source in AltStore, then find Ninebot GT3D Connector in the source’s app list.</p>
+          <p>Open the community source in AltStore, add it, then tap Ninebot GT3D Connector in the source list.</p>
           <a class="button primary" id="altstore-link" href="#">＋ Add source in AltStore <span aria-hidden="true">↗</span></a>
           <a class="button secondary" id="source-link" href="#" style="margin-left:7px">View source</a>
-          <p class="fine">Requires iOS 16+ and AltStore. The IPA is distributed through the latest GitHub release.</p>
+          <p class="fine">On iPhone, open this page in Safari with AltStore Classic installed. If it does not switch apps, use “View source” and add that URL from AltStore → Sources → +. Adding the source shows the app in AltStore; it does not auto-install it.</p>
         </article>
         <article class="card">
           <div class="platform">Windows · 10 / 11</div>
@@ -93,7 +93,9 @@
       const base = (window.NINEBOT_SITE?.baseUrl || "").replace(/\/$/, "");
       const feed = base ? `${base}/altstore/source.json` : `https://raw.githubusercontent.com/${repo}/main/altstore/source.json`;
       const release = `https://github.com/${repo}/releases/latest/download/NinebotGT3D-BLE.exe`;
-      const altStore = `altstore://source?url=${encodeURIComponent(feed)}`;
+      // Match AltStore Classic's documented source-link form. This custom URL
+      // scheme must be followed directly from a user click on iOS Safari.
+      const altStore = `altstore://source?url=${feed}`;
       document.querySelector("#altstore-link").href = altStore;
       document.querySelector("#source-link").href = feed;
       document.querySelector("#feed-link").href = feed;
