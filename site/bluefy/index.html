@@ -18,7 +18,7 @@
     <section class="hero">
       <p class="eyebrow">BLUEFY · WEB BLUETOOTH</p>
       <h1>Connect to your<br><span>scooter from the web.</span></h1>
-      <p class="lead">Scan nearby BLE devices, connect to the one you select, and read characteristics the browser is allowed to access. Nothing is written to the scooter.</p>
+      <p class="lead">Scan nearby BLE devices, connect to the one you select, and read characteristics the browser is allowed to access. This diagnostic is strictly read-only: it cannot unlock controllers, change firmware, or send scooter commands.</p>
     </section>
 
     <section class="panel settings-panel" aria-labelledby="settings-title">
@@ -41,8 +41,8 @@
         <label class="toggle"><input id="mask-serial" type="checkbox" checked><span><b>Mask serial numbers</b><small>Keep all but the last four characters hidden.</small></span></label>
       </div>
       <details class="advanced">
-        <summary>Advanced · optional service UUIDs</summary>
-        <p>Bluetooth browsers require service UUIDs to be authorized before connecting. Device Information and Battery are included automatically. Add a known scooter service UUID here to request access to it.</p>
+        <summary>Advanced · optional GATT service UUIDs</summary>
+        <p>This field needs a Bluetooth <strong>service UUID</strong> from a GATT service list. It is not the scooter's hardware ID/address, a firmware version, or a characteristic UUID. Device Information and Battery services are included automatically. Add only a known service UUID before connecting.</p>
         <label class="field" for="extra-services">One UUID per line
           <textarea id="extra-services" rows="3" spellcheck="false" placeholder="Example: 12345678-1234-5678-1234-56789abcdef0"></textarea>
         </label>
@@ -81,7 +81,7 @@
       <pre id="session-log" class="session-log">Ready. No device activity yet.</pre>
     </details>
 
-    <aside class="notice"><strong>Browser limitation:</strong> Bluefy/Web Bluetooth can only access services explicitly authorized in the connection request. Standard Device Information and Battery services are requested automatically. To inspect proprietary scooter data, you need its exact service UUID and must enter it above before connecting. This page does not guess UUIDs.</aside>
+    <aside class="notice"><strong>Read-only and browser limits:</strong> Bluefy/Web Bluetooth can access only services authorized in the connection request. Standard Device Information and Battery services are requested automatically; hardware/firmware values appear only if the scooter exposes them there. Proprietary VCU/MCU service UUIDs are model-specific and must be documented. This page does not guess UUIDs and cannot unlock a VCU/MCU or change firmware.</aside>
     <footer><a href="../">← Back to downloads</a><span>Works only in a browser with Web Bluetooth support, such as Bluefy.</span></footer>
   </main>
   <script src="app.js"></script>
