@@ -7,41 +7,64 @@
   <meta name="description" content="A community-built, read-only Bluetooth LE connector for Segway-Ninebot scooters.">
   <title>Ninebot GT3D Connector</title>
   <style>
-    :root { color-scheme: dark; --bg:#101611; --panel:#171f19; --line:#2a382d; --text:#f2f6f1; --muted:#a1afa3; --green:#9bea70; --green2:#53c77a; }
+    :root { color-scheme:dark; --bg:#0b100d; --panel:#141c17; --panel2:#19231c; --line:#304035; --text:#f1f3eb; --muted:#9ba79c; --green:#b7f36b; --green2:#76d884; --amber:#f4bd6b; }
     * { box-sizing:border-box; }
-    body { margin:0; color:var(--text); background:radial-gradient(ellipse at 50% -20%,#28432f 0,transparent 55%),var(--bg); font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { position:relative;isolation:isolate;margin:0;color:var(--text);background:radial-gradient(ellipse at 72% 8%,#263d2c 0,transparent 29%),radial-gradient(ellipse at 5% 34%,#18281c 0,transparent 35%),var(--bg);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    body::before { position:fixed;z-index:-1;inset:0;background-image:linear-gradient(#c0e8b006 1px,transparent 1px),linear-gradient(90deg,#c0e8b006 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000 0%,transparent 80%);content:"";pointer-events:none; }
     a { color:inherit; }
-    .wrap { width:min(1080px,calc(100% - 40px)); margin:auto; }
-    header { display:flex; align-items:center; justify-content:space-between; padding:24px 0; border-bottom:1px solid #ffffff12; }
-    .brand { display:flex; align-items:center; gap:11px; font-size:15px; font-weight:750; letter-spacing:.02em; }
-    .mark { width:35px;height:35px;display:grid;place-items:center;border:1px solid #85df6a66;border-radius:12px;color:var(--green);font-size:20px; }
-    .tag { padding:7px 11px;border:1px solid var(--line);border-radius:999px;color:#c1d0c3;font-size:12px; }
-    main { padding:77px 0 56px; }
-    .eyebrow { color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase; }
-    h1 { max-width:790px;margin:17px 0 17px;font-size:clamp(42px,8vw,78px);line-height:1.02;letter-spacing:-.055em; }
+    .wrap { width:min(1120px,calc(100% - 44px));margin:auto; }
+    header { display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid #ffffff12; }
+    .brand { display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:.13em; }
+    .mark { width:36px;height:36px;display:grid;place-items:center;border:1px solid #b7f36b55;border-radius:12px;color:var(--green);background:#b7f36b0b;font-size:21px;box-shadow:inset 0 0 20px #b7f36b0a; }
+    .tag { display:flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid #ffffff18;border-radius:999px;color:#c0c9bd;font-size:10px;font-weight:800;letter-spacing:.12em; }
+    .tag::before { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #b7f36b;content:""; }
+    main { padding:55px 0 48px; }
+    .hero { display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:30px;min-height:390px;padding:20px 0 42px; }
+    .eyebrow { color:var(--green);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase; }
+    h1 { max-width:610px;margin:14px 0 18px;font-size:clamp(47px,7vw,79px);line-height:.98;letter-spacing:-.065em; }
     h1 span { color:var(--green); }
-    .intro { max-width:650px;color:#b8c5ba;font-size:18px; }
-    .safety { display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 12px;border:1px solid #4d9b5b66;border-radius:999px;color:#c4e6c6;font-size:13px;background:#1a3b2538; }
-    .dot { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #9bea70; }
-    .downloads { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:53px; }
-    .card { position:relative;overflow:hidden;padding:28px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(145deg,#1b261e,#151b17);box-shadow:0 22px 65px #0003; }
-    .card::after { content:"";position:absolute;right:-65px;top:-85px;width:210px;height:210px;border-radius:50%;background:#79d86a0c;pointer-events:none; }
-    .platform { color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.12em;text-transform:uppercase; }
-    h2 { margin:9px 0 7px;font-size:25px;letter-spacing:-.025em; }
-    .card p { min-height:53px;margin:0 0 19px;color:#afbbb1;font-size:14px; }
-    .button { position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:47px;padding:0 17px;border-radius:11px;text-decoration:none;font-size:14px;font-weight:800;transition:transform .15s,filter .15s; }
+    .intro { max-width:510px;color:#b1bdb1;font-size:16px; }
+    .safety { display:inline-flex;align-items:center;gap:9px;margin-top:13px;padding:8px 12px;border:1px solid #93c85855;border-radius:999px;color:#d2edbf;font-size:11px;font-weight:750;background:#b7f36b0b; }
+    .dot { width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #b7f36b; }
+    .hero-art { position:relative;display:grid;place-items:center;min-height:325px;overflow:hidden;border:1px solid #ffffff13;border-radius:28px;background:radial-gradient(ellipse at 53% 69%,#a7dc4917,transparent 48%),linear-gradient(145deg,#1a251d,#101612 70%);box-shadow:0 30px 90px #0005,inset 0 1px #ffffff08; }
+    .hero-art::before { position:absolute;inset:18px;border:1px solid #ffffff0a;border-radius:20px;content:""; }
+    .hero-art::after { position:absolute;right:9%;bottom:21%;left:9%;height:1px;background:linear-gradient(90deg,transparent,#b7f36b66,transparent);box-shadow:0 0 24px #b7f36b44;content:""; }
+    .scooter-svg { position:relative;z-index:1;width:90%;max-width:520px;filter:drop-shadow(0 13px 15px #0009); }
+    .art-label { position:absolute;z-index:2;top:30px;left:31px;color:#91a090;font-size:9px;font-weight:800;letter-spacing:.18em; }
+    .art-chip { position:absolute;right:29px;bottom:28px;z-index:2;padding:8px 11px;border:1px solid #b7f36b33;border-radius:9px;background:#0b100dcc;color:var(--green);font:10px ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .process { display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 24px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff04; }
+    .process span { padding:12px 16px;color:#9da99c;font-size:9px;font-weight:850;letter-spacing:.16em; }
+    .process span+span { border-left:1px solid #ffffff12; }
+    .process b { margin-right:9px;color:var(--green);font:11px ui-monospace,monospace; }
+    .section-heading { display:flex;align-items:end;justify-content:space-between;margin:48px 0 15px; }
+    .section-heading h2 { margin:5px 0 0;font-size:27px;letter-spacing:-.04em; }
+    .section-heading p { margin:0;color:#8e9b90;font-size:11px; }
+    .downloads { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px; }
+    .card { position:relative;overflow:hidden;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#19231c,#111713 78%);box-shadow:0 18px 55px #0003; }
+    .card::after { position:absolute;top:-94px;right:-65px;width:205px;height:205px;border:1px solid #b7f36b0d;border-radius:50%;background:#b7f36b08;content:"";pointer-events:none; }
+    .platform { position:relative;z-index:1;color:#9da99c;font-size:9px;font-weight:850;letter-spacing:.17em;text-transform:uppercase; }
+    h2 { margin:8px 0;font-size:24px;letter-spacing:-.035em; }
+    .card p { position:relative;z-index:1;min-height:48px;margin:0 0 17px;color:#aab6ab;font-size:13px; }
+    .card strong { color:#e7edde; }
+    .button { position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 15px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:850;transition:transform .16s,filter .16s,border-color .16s; }
     .button:hover { transform:translateY(-2px);filter:brightness(1.08); }
-    .primary { color:#102015;background:linear-gradient(135deg,#a4ef75,#65d879); }
-    .secondary { border:1px solid #46584a;background:#202a22;color:#e8f1e8; }
-    .fine { margin-top:12px!important;min-height:0!important;font-size:12px!important;color:#849287!important; }
-    .details { display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:43px 0 0; }
-    .detail { padding:17px 18px;border:1px solid #ffffff10;border-radius:14px;background:#ffffff04; }
-    .detail strong { display:block;margin-bottom:4px;font-size:13px; }
-    .detail span { color:var(--muted);font-size:12px; }
-    .notice { margin-top:30px;padding:17px 19px;border-left:3px solid #d5ab54;border-radius:5px 12px 12px 5px;background:#d5ab5410;color:#d4c8ad;font-size:13px; }
-    footer { display:flex;justify-content:space-between;gap:15px;padding:24px 0 35px;border-top:1px solid #ffffff12;color:#89968b;font-size:12px; }
-    footer a { text-decoration:none;color:#b2c1b4; }
-    @media(max-width:700px) { main{padding-top:55px}.downloads{grid-template-columns:1fr;margin-top:36px}.card p{min-height:0}.details{grid-template-columns:1fr}.tag{display:none}footer{flex-direction:column} }
+    .primary { color:#16210f;background:linear-gradient(135deg,#c5f47c,#82dc7e);box-shadow:0 8px 24px #8acb5230; }
+    .secondary { border:1px solid #53634f;background:#202a22;color:#e7ecdf; }
+    .fine { min-height:0!important;margin:13px 0 0!important;color:#879387!important;font-size:10px!important; }
+    .fine a { color:#c6dfa7;text-underline-offset:2px; }
+    .details { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0; }
+    .detail { padding:17px;border:1px solid #ffffff10;border-radius:14px;background:linear-gradient(145deg,#141c17cc,#101612cc); }
+    .detail strong { display:block;margin-bottom:5px;font-size:11px; }
+    .detail span { color:#929e93;font-size:10px; }
+    .bluefy-card { display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:16px;border-color:#516347;background:radial-gradient(ellipse at 85% 50%,#b7f36b13,transparent 44%),linear-gradient(120deg,#1b261e,#121813); }
+    .bluefy-card p { min-height:0;margin-bottom:0; }
+    .bluefy-mark { flex:0 0 auto;display:grid;place-items:center;width:53px;height:53px;border:1px solid #b7f36b44;border-radius:17px;background:#b7f36b0b;color:var(--green);font-size:23px; }
+    .notice { margin-top:22px;padding:14px 17px;border-left:2px solid var(--amber);border-radius:4px 11px 11px 4px;background:#f4bd6b0a;color:#c7b99f;font-size:11px; }
+    footer { display:flex;justify-content:space-between;gap:15px;padding:21px 0 30px;border-top:1px solid #ffffff12;color:#828e83;font-size:10px; }
+    footer a { color:#b5c3b4;text-decoration:none; }
+    @media(max-width:760px) { .hero{grid-template-columns:1fr;gap:18px;padding-top:27px}.hero-art{min-height:255px}.scooter-svg{max-width:420px}.downloads{grid-template-columns:1fr}.section-heading{align-items:start;gap:10px;flex-direction:column}.card p{min-height:0}.bluefy-card{align-items:flex-start}.tag{font-size:8px} }
+    @media(max-width:480px) { .wrap{width:min(100% - 28px,1120px)}main{padding-top:32px}.hero-art{min-height:220px;border-radius:21px}.art-label{top:26px;left:26px}.art-chip{right:25px;bottom:23px}.process span{padding:10px 8px;font-size:8px;letter-spacing:.08em}.process b{margin-right:4px}.bluefy-card{flex-wrap:wrap}.bluefy-card .button{width:100%}footer{flex-direction:column} }
   </style>
 </head>
 <body>
@@ -51,10 +74,41 @@
       <div class="tag">COMMUNITY PROJECT · READ ONLY</div>
     </header>
     <main>
-      <div class="eyebrow">A clearer look at your BLE connection</div>
-      <h1>Connect. Inspect.<br><span>Stay in control.</span></h1>
-      <p class="intro">A community-built Bluetooth LE companion for discovering a scooter and viewing the GATT data it makes readable. Choose the version for your device.</p>
-      <div class="safety"><i class="dot"></i>Read-only by design · no scooter commands or writes</div>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">A clearer look at your BLE connection</div>
+          <h1>Ride connected.<br><span>Stay in control.</span></h1>
+          <p class="intro">A community-built Bluetooth LE companion for discovering a scooter and reading the GATT data it exposes. Choose your platform and take a closer look.</p>
+          <div class="safety"><i class="dot"></i>Read-only by design · no scooter commands or writes</div>
+        </div>
+        <div class="hero-art" aria-label="Original line illustration of an electric scooter">
+          <span class="art-label">GT3D / ELECTRIC MOBILITY</span>
+          <svg class="scooter-svg" viewBox="0 0 560 330" fill="none" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="frame" x1="110" y1="70" x2="455" y2="280" gradientUnits="userSpaceOnUse"><stop stop-color="#d9f6a0"/><stop offset="1" stop-color="#79ca73"/></linearGradient>
+              <linearGradient id="deck" x1="183" y1="216" x2="405" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#3f5544"/><stop offset="1" stop-color="#202c23"/></linearGradient>
+              <filter id="glow" x="65" y="46" width="445" height="267" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/></filter>
+            </defs>
+            <ellipse cx="285" cy="282" rx="199" ry="15" fill="#000" fill-opacity=".32"/>
+            <g stroke="#6b7b6e" stroke-width="2"><circle cx="154" cy="246" r="47"/><circle cx="414" cy="246" r="47"/><circle cx="154" cy="246" r="7"/><circle cx="414" cy="246" r="7"/></g>
+            <g filter="url(#glow)" stroke="url(#frame)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M154 246 206 222 367 222 414 246"/>
+              <path d="m367 222 40-135"/>
+              <path d="m386 87 73 0"/>
+              <path d="m195 222-31 31" stroke-width="7"/>
+            </g>
+            <path d="M198 216h182l27 13H190l8-13Z" fill="url(#deck)" stroke="#b7f36b" stroke-width="2"/>
+            <path d="m404 105 13 0m-16 13 10 0" stroke="#b7f36b" stroke-width="3" stroke-linecap="round"/>
+            <path d="M151 191c-8-15-6-28 4-38m-18 37c-13-22-11-43 5-59" stroke="#f4bd6b" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="m226 222 12 0m13 0 12 0m13 0 12 0" stroke="#b7f36b" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+          </svg>
+          <span class="art-chip">BLE · LINK READY</span>
+        </div>
+      </section>
+
+      <div class="process" aria-label="Three steps"><span><b>01</b> DISCOVER</span><span><b>02</b> CONNECT</span><span><b>03</b> READ ONLY</span></div>
+
+      <div class="section-heading"><div><div class="eyebrow">PICK YOUR SETUP</div><h2>Choose your connector</h2></div><p>Bluetooth LE · Community tools</p></div>
 
       <section class="downloads" aria-label="Download options">
         <article class="card">
@@ -79,13 +133,16 @@
         <div class="detail"><strong>Inspect readable data</strong><span>Lists GATT services and reads characteristics marked readable.</span></div>
         <div class="detail"><strong>Privacy-minded</strong><span>Serial numbers are masked. No write or notification operations.</span></div>
       </section>
-      <section class="card" style="margin-top:18px">
+      <section class="card bluefy-card">
+        <div class="bluefy-mark" aria-hidden="true">⌁</div>
+        <div class="bluefy-copy">
         <div class="platform">iPhone · Bluefy browser</div>
         <h2>Connect from the web</h2>
         <p>Use Bluefy's Web Bluetooth support to scan for a scooter and inspect readable GATT data without installing the native app.</p>
+        </div>
         <a class="button primary" id="bluefy-link" href="./bluefy/">Open Bluefy web connector <span aria-hidden="true">↗</span></a>
-        <p class="fine">Requires Bluefy and Bluetooth permission. Keep the page in the foreground while connected.</p>
       </section>
+      <p class="fine">Requires Bluefy and Bluetooth permission. Keep the page in the foreground while connected.</p>
       <aside class="notice">Not an official Segway-Ninebot app. BLE support depends on your scooter, phone or PC, operating system, and Bluetooth adapter. A device name alone does not confirm the GT3D model.</aside>
     </main>
     <footer>
